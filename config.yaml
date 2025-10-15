@@ -1,0 +1,41 @@
+# Arquivo de configuração principal para o Chatbot Orchestrator
+llm_provider:
+  # Configurações do Large Language Model a ser usado
+  provider_name: "OpenAI"
+  model: "deepseek"
+  temperature: 0.0
+  max_tokens: 1024
+  base_url: https://api.deepseek.com
+  api_key: "${OPENAI_API_KEY}"
+
+agents:
+  sql_agent:
+    model_name: "deepseek-chat"
+    temperature: 0
+    prompt_template: sql_agent
+      
+  answer_agent:
+    model_name: "deepseek-chat"
+    temperature: 1.3
+    prompt_template: answer_agent
+
+db:
+  url: "${DATABASE_URL}"
+  db_schema: ep_dw
+  include_tables:
+    - adequacao
+    - fato
+    - modulo
+    - exame
+    - parceiro
+    - certificados
+
+logging:
+  # Níveis: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  file_path: "logs/chatbot_run.log"
+
+mlflow:
+  # Configurações para o monitoramento com MLflow
+  tracking_uri: "http://127.0.0.1:5000"
+  experiment_name: "Chatbot Orchestrator V2"

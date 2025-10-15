@@ -1,0 +1,7 @@
+SELECT m.modulo, COUNT(*) AS total_ensaios_educativos
+FROM ep_dw.adequacao a
+JOIN ep_dw.modulo m ON a.id_modulo = m.id_modulo
+WHERE a.part = '1736' AND a.edu = 1
+GROUP BY m.modulo
+ORDER BY total_ensaios_educativos DESC
+LIMIT 1
